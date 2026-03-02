@@ -1,0 +1,23 @@
+# HTTP client with retry support
+requests>=2.31.0
+urllib3>=2.0.0
+
+# HashiCorp Vault official Python client
+hvac>=2.1.0
+
+# Configuration: env vars and YAML
+python-dotenv>=1.0.0
+PyYAML>=6.0.1
+
+# Database drivers (install only what you need)
+# For PostgreSQL:
+# psycopg2-binary>=2.9.9
+# For SQL Server:
+# pyodbc>=5.0.0
+# For Oracle:
+# oracledb>=2.0.0
+# Generic (optional): SQLAlchemy for abstraction
+# sqlalchemy>=2.0.0
+
+# Retry decorator (optional; we use tenacity for clean retries)
+tenacity>=8.2.0

@@ -1,0 +1,49 @@
+# VaultRetriever - Example configuration (YAML)
+# Copy to config.yaml and set values. Prefer environment variables for secrets.
+
+# CyberArk EPV REST API
+cyberark:
+  base_url: "https://cyberark.example.com"
+  app_id: ""                    # Optional; some setups use API app id
+  safe: "MySafe"
+  object_name: "MyAccount"
+  folder: "Root"
+  # For logon (use env vars in production):
+  # username: "api_user"
+  # password: "api_pass"
+  # Client certificate for mTLS (optional; use env vars in production):
+  # cert_path: "/path/to/client-cert.pem"
+  # cert_key_path: "/path/to/client-key.pem"
+  # Or single PEM file with both: set only cert_path
+  verify_ssl: true
+  timeout_seconds: 30
+
+# HashiCorp Vault (token auth)
+vault:
+  url: "https://vault.example.com"
+  # token: set via VAULT_TOKEN env var
+  mount_point: "secret"
+  secret_path: "myapp/database"
+  verify_ssl: true
+  timeout_seconds: 30
+
+# Optional: database connection using retrieved password
+database:
+  enabled: false
+  driver: "postgresql"   # or "mssql"
+  host: "db.example.com"
+  port: 5432
+  database: "mydb"
+  username: "app_user"
+  # Password comes from CyberArk or Vault (see use_cyberark_password)
+  use_cyberark_password: true
+  query: "SELECT 1"
+  timeout_seconds: 10
+
+# Retry behavior for API and DB calls
+retry:
+  max_attempts: 3
+  min_wait_seconds: 1.0
+  max_wait_seconds: 10.0
+
+log_level: "INFO"
